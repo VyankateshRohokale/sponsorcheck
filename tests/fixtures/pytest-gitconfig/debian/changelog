@@ -1,0 +1,5 @@
+pytest-gitconfig (1.2-1) unstable; urgency=medium
+
+  * Initial release. (Closes: #1000001)
+
+ -- Test Maintainer <test@example.org>  Mon, 14 Dec 2026 10:00:00 +0000

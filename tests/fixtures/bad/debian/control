@@ -1,0 +1,12 @@
+Source: other-name
+Section: python
+Priority: extra
+Maintainer: Test Maintainer <test@example.org>
+Uploaders: Test Maintainer <test@example.org>
+Standards-Version: 4.5.0
+
+Package: python3-badpkg
+Architecture: all
+Depends: ${misc:Depends}
+Description: <insert up to 60 chars description>
+ <insert long description, indented with spaces>

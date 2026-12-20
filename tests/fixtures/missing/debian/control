@@ -1,0 +1,8 @@
+Source: missingpkg
+Maintainer: Test Maintainer <test@example.org>
+Standards-Version: 4.7.4
+
+Package: missingpkg
+Architecture: all
+Description: example
+ Example.

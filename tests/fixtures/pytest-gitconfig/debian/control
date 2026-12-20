@@ -1,0 +1,17 @@
+Source: pytest-gitconfig
+Section: python
+Build-Depends:
+ debhelper-compat (= 13),
+ dh-sequence-python3,
+ python3-setuptools,
+Maintainer: Test Maintainer <test@example.org>
+Uploaders:
+ Other Person <other@example.org>,
+Standards-Version: 4.7.4
+Rules-Requires-Root: no
+
+Package: python3-pytest-gitconfig
+Architecture: all
+Depends: ${misc:Depends}, ${python3:Depends}
+Description: example package used as a test fixture
+ A short but real description of the example package.
