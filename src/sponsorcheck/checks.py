@@ -136,6 +136,13 @@ def _check_watch_v5(text: str, lines: list[str]) -> list[Finding]:
                         "that start with v",
                     )
                 )
+        if source is not None and _OLD_PYPI.match(source.value):
+            findings.append(
+                make_finding(
+                    "SC012", "debian/watch", source.line, line_of(text, source.line),
+                    f"old PyPI URL {source.value}",
+                )
+            )
         dist = paragraph.get("Dist")
         if template is not None and template.value.lower() == "pypi" and dist:
             if "-" in dist.value or "." in dist.value:

@@ -75,6 +75,19 @@ class WatchTests(unittest.TestCase):
         self.assertEqual([(f.line, f.evidence) for f in found],
                          [(6, "Matching-Pattern: .*/([\\d\\.]+)\\.tar\\.gz")])
 
+    def test_v5_source_with_an_old_pypi_host(self) -> None:
+        watch = (
+            "Version: 5\n\nSource: https://pypi.debian.net/kgcss/\n"
+            "Matching-Pattern: kgcss-(.+)\\.tar\\.gz\n"
+        )
+        found = [f for f in run_all(package(watch=watch)) if f.code == "SC012"]
+        self.assertEqual([(f.line, f.evidence) for f in found],
+                         [(3, "Source: https://pypi.debian.net/kgcss/")])
+
+    def test_v5_pypi_template_is_not_flagged_as_old(self) -> None:
+        watch = "Version: 5\n\nTemplate: Pypi\nDist: stomper\n"
+        self.assertNotIn("SC012", codes(watch=watch))
+
     def test_pypi_underscore_dist_is_fine(self) -> None:
         watch = "Version: 5\n\nTemplate: Pypi\nDist: pytest_gitconfig\n"
         self.assertNotIn("SC014", codes(watch=watch))
