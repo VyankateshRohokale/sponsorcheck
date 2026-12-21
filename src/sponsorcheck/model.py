@@ -113,6 +113,23 @@ RULES = _rules(
          "Lintian errors usually mean the archive or a sponsor will refuse "
          "the upload.",
          "Fix the tag, or explain in the RFS why it is acceptable."),
+    Rule("SC028", "warning", "changelog mentions a CVE without a valid CVE id",
+         "A security fix should name the CVE id, written CVE-YYYY-NNNN with "
+         "at least four digits, so that trackers and users can find it.",
+         "Write the full id, for example CVE-2026-12345, in the changelog line."),
+    Rule("SC036", "warning", "binary package description is missing or badly formed",
+         "Every binary package needs a Description. The first line is a short "
+         "synopsis, not a sentence that starts with an article or the package "
+         "name, and it should stay within 80 characters.",
+         "Write a short synopsis, then a longer description in the lines below."),
+    Rule("SC051", "info", "lintian reports a warning",
+         "Lintian warnings are not always wrong, but a sponsor will read "
+         "them and ask about each one.",
+         "Fix the tag, or explain in the RFS why it is acceptable."),
+    Rule("SC060", "warning", "debian/rules is missing, not executable or has no targets",
+         "debian/rules is the build script. It must exist, must be "
+         "executable, and must call dh or define the standard targets.",
+         "Start from a short dh rules file: '%:' then a tab and 'dh $@'."),
 )
 
 

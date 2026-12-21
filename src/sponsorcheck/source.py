@@ -9,7 +9,7 @@ from pathlib import Path
 
 from .model import parse_deb822
 
-WANTED = ("changelog", "control", "copyright", "watch", "source/format")
+WANTED = ("changelog", "control", "copyright", "watch", "rules", "source/format")
 MAX_MEMBER = 5 * 1024 * 1024
 _MEMBER_RE = re.compile(r"^(?:[^/]+/)?debian/(" + "|".join(WANTED) + r")$")
 _TAR_RE = re.compile(r"\.tar\.(?:xz|gz|bz2)$|\.tar$")
@@ -25,6 +25,8 @@ class SourcePackage:
     kind: str
     files: dict[str, str] = field(default_factory=dict)
     notes: list[str] = field(default_factory=list)
+    # Unix file mode of each loaded file, when known.
+    modes: dict[str, int] = field(default_factory=dict)
 
     def get(self, name: str) -> str | None:
         return self.files.get(f"debian/{name}")
@@ -57,6 +59,7 @@ def _load_dir(root: Path) -> SourcePackage:
         candidate = debian / name
         if candidate.is_file():
             package.files[f"debian/{name}"] = _decode(candidate.read_bytes())
+            package.modes[f"debian/{name}"] = candidate.stat().st_mode
     return package
 
 
@@ -105,6 +108,7 @@ def _load_dsc(dsc: Path) -> SourcePackage:
                 handle = archive.extractfile(member)
                 if handle is not None:
                     package.files[f"debian/{match.group(1)}"] = _decode(handle.read())
+                    package.modes[f"debian/{match.group(1)}"] = member.mode
     except (tarfile.TarError, OSError, EOFError) as error:
         raise SourceError(f"cannot read {tarball.name}: {error}") from error
     return package

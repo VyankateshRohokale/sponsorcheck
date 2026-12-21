@@ -5,6 +5,9 @@ from __future__ import annotations
 import re
 from email.utils import parsedate_to_datetime
 
+from .checks_cve import check_cve
+from .checks_description import check_description
+from .checks_rules import check_rules
 from .model import Finding, make_finding, parse_deb822
 from .source import SourcePackage
 
@@ -34,6 +37,9 @@ def run_all(package: SourcePackage) -> list[Finding]:
     findings += check_changelog(package)
     findings += check_control(package)
     findings += check_copyright(package)
+    findings += check_description(package)
+    findings += check_rules(package)
+    findings += check_cve(package)
     return findings
 
 
