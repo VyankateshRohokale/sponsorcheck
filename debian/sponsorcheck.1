@@ -1,0 +1,34 @@
+.TH SPONSORCHECK 1 "December 2026" "sponsorcheck 0.1.0" "User Commands"
+.SH NAME
+sponsorcheck \- preflight review of a Debian source package
+.SH SYNOPSIS
+.B sponsorcheck
+[\fB\-\-lintian\fR \fIFILE\fR] [\fB\-\-json\fR] \fIPATH\fR
+.SH DESCRIPTION
+.B sponsorcheck
+reviews a Debian source package before it goes to a sponsor. PATH is a source
+directory that contains debian/, or a .dsc file whose debian tarball is next
+to it. It checks debian/watch, debian/changelog, debian/control and
+debian/copyright against a fixed list of rules (SC010 to SC050) and prints a
+Markdown report with the exact evidence line for every finding and a list of
+what was not checked.
+.PP
+It uses no network, no AI judgement, and never extracts a tarball to disk.
+.SH OPTIONS
+.TP
+.BI \-\-lintian " FILE"
+Group a saved lintian output and include it in the report.
+.TP
+.B \-\-json
+Print JSON instead of Markdown.
+.TP
+.B \-\-version
+Show the version.
+.SH EXIT STATUS
+0 when there are no errors or warnings, 1 when there are errors or warnings,
+and 2 for an input error.
+.SH SEE ALSO
+.BR lintian (1),
+.BR uscan (1)
+.SH AUTHOR
+Vyankatesh Rohokale.

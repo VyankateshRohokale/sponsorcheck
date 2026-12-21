@@ -1,0 +1,31 @@
+Source: sponsorcheck
+Section: devel
+Build-Depends:
+ debhelper-compat (= 13),
+ dh-sequence-python3,
+ pybuild-plugin-pyproject,
+ python3-all,
+ python3-setuptools,
+Maintainer: Vyankatesh Rohokale <piyushrohokale2525@gmail.com>
+Standards-Version: 4.7.4
+Rules-Requires-Root: no
+Homepage: https://github.com/VyankateshRohokale/sponsorcheck
+Vcs-Git: https://github.com/VyankateshRohokale/sponsorcheck.git
+Vcs-Browser: https://github.com/VyankateshRohokale/sponsorcheck
+
+Package: sponsorcheck
+Architecture: all
+Depends:
+ ${misc:Depends},
+ ${python3:Depends},
+Suggests:
+ lintian,
+Description: preflight review of Debian source packages for sponsors
+ sponsorcheck reads a Debian source directory, or a .dsc file with its
+ debian tarball, and checks debian/watch, debian/changelog, debian/control
+ and debian/copyright against a fixed list of rules. It can also group the
+ output of a saved lintian run.
+ .
+ It is offline and deterministic: no network, no AI judgement. The report
+ is Markdown or JSON and shows the exact evidence line for every finding.
+ It does not build the package and does not replace a review by a sponsor.
