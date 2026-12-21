@@ -16,6 +16,8 @@ ORDER = "EWIPXOM"
 EXPECTED_WHILE_UNRELEASED = {
     "bad-distribution-in-changes-file", "unreleased-changes",
 }
+# Warning tags that another rule (SC022, first upload closes no bug) already reports.
+COVERED_BY_OTHER_RULES = {"initial-upload-closes-no-bugs"}
 _LINE = re.compile(
     r"^(?P<sev>[EWIPXOM]): (?P<pkg>\S+?)(?: (?P<type>[a-z]+))?: "
     r"(?P<tag>[a-z0-9][a-z0-9.+-]*)(?: (?P<extra>.*))?$"
@@ -76,5 +78,12 @@ def findings(report: LintianReport) -> list[Finding]:
                 result.append(
                     make_finding("SC050", "lintian output", None, row,
                                  f"lintian error {item.tag}")
+                )
+        elif (item.severity == "warning" and not item.expected
+              and item.tag not in COVERED_BY_OTHER_RULES):
+            for row in item.lines:
+                result.append(
+                    make_finding("SC051", "lintian output", None, row,
+                                 f"lintian warning {item.tag}")
                 )
     return result

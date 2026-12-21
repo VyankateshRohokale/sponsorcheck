@@ -75,12 +75,12 @@ class LintianTests(unittest.TestCase):
              ("warning", "no-manual-page", 2, False),
              ("info", "package-contains-documentation-outside-usr-share-doc", 1, False)],
         )
-        self.assertEqual(lintian.findings(report), [])
+        self.assertEqual([f.code for f in lintian.findings(report)], ["SC051", "SC051"])
 
     def test_unexpected_error_becomes_a_finding_with_the_exact_line(self) -> None:
         text = (FIXTURES / "lintian-with-error.txt").read_text()
         found = lintian.findings(lintian.parse(text, "x"))
-        self.assertEqual([f.code for f in found], ["SC050"])
+        self.assertEqual([f.code for f in found], ["SC050", "SC051"])
         self.assertEqual(
             found[0].evidence, "E: badpkg: description-too-short [usr/share/doc/badpkg]"
         )

@@ -1,0 +1,5 @@
+E: goodpkg changes: unreleased-changes
+W: goodpkg: initial-upload-closes-no-bugs [usr/share/doc/goodpkg/changelog.Debian.gz:1]
+W: goodpkg: no-manual-page [usr/bin/goodpkg]
+W: goodpkg: no-manual-page [usr/bin/goodpkg-helper]
+I: goodpkg: some-info-tag [x]
