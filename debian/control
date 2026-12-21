@@ -22,7 +22,7 @@ Suggests:
  lintian,
 Description: preflight review of Debian source packages for sponsors
  sponsorcheck reads a Debian source directory, or a .dsc file with its
- debian tarball, and checks debian/watch, debian/changelog, debian/control
+ Debian tarball, and checks debian/watch, debian/changelog, debian/control
  and debian/copyright against a fixed list of rules. It can also group the
  output of a saved lintian run.
  .
