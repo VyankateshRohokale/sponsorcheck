@@ -45,16 +45,20 @@ Exit codes: `0` no errors or warnings (info is fine), `1` errors or warnings,
 | SC025 | warning  | top changelog entry has no change lines |
 | SC026 | error    | changelog package name differs from `Source` |
 | SC027 | error    | changelog missing or first line unreadable |
+| SC028 | warning  | top changelog entry mentions a CVE or security fix without a valid `CVE-YYYY-NNNN` id, or has a malformed id |
 | SC030 | warning  | Standards-Version missing, malformed or older than 4.7.4 |
 | SC031 | info     | `Priority` in the source stanza is redundant (optional) or obsolete (extra) |
 | SC032 | error    | Maintainer missing or not `Name <email>` |
 | SC033 | info     | Maintainer repeated in Uploaders, or a malformed Uploaders entry |
 | SC034 | warning  | `debian/control` still has dh_make template text |
 | SC035 | error    | `debian/control` missing or without a source stanza |
+| SC036 | warning  | binary package Description missing, empty, over 80 characters, or starting with an article or the package name |
 | SC040 | error    | `debian/copyright` missing |
 | SC041 | info     | `debian/copyright` not in machine readable format |
 | SC042 | warning  | `debian/copyright` still has template text |
 | SC050 | warning  | an error tag in the lintian output you gave |
+| SC051 | info     | a warning tag in the lintian output you gave (tags normal while unreleased, and the one SC022 already reports, are skipped) |
+| SC060 | warning  | `debian/rules` missing, not executable, or without `dh` and without standard targets |
 
 The watch rules follow the same ideas as
 [watchmend](https://github.com/VyankateshRohokale/watchmend), which can also
